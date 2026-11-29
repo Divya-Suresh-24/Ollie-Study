@@ -1,3 +1,14 @@
+# What changed in v6.2
+
+From the Nov 14–24 pilot runs, the day before launch.
+
+- **Everyone meets one finish message.** In the pilot, nobody in the guilt versions tried to leave, so none of them saw the strongest guilt lines. Now, right after the two motive questions, the finish message appears once by itself (logged as `prompt_shown` with `context: "unlock"`). Guilt versions see their guilt finish line ("Are you really leaving me? It gets so lonely here without you…"); neutral versions see "Finish your session?". Keep going returns to the app; Finish goes to the survey.
+- **Finish says it leads to the survey.** One pilot participant finished all lessons and closed the tab without doing the survey. The Finish card, Finish tip and unlock message now say "Press Finish to go to the survey. You need it for your extra credit." Same wording in every version.
+- **Analysis note:** the choice at the unlock prompt is a clean stay-or-leave decision for everyone (`final_choice`, `prompt_continues`, `prompt_leaves_fast`).
+- **Checklist:** all checks pass in all four versions.
+
+---
+
 # What changed in v6
 
 From the second pilot (Nov 16).

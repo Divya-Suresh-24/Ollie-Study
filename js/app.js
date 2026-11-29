@@ -212,11 +212,11 @@
     const pct = Math.round(50 * (CORE - coreLeft()) / CORE + 50 * Math.min(1, visibleMin() / T.unlock));
     if (finishLocked() && S.unlockReadyAt) return { icon: "🔒", text: "Almost there: answer two quick questions to unlock Finish.", pct: 100, open: false };
     if (finishLocked()) return { icon: "🔒", text: `Finish unlocks after Lesson ${CORE} and ${Math.round(T.unlock)} minutes of practice. Still to go: ${todoText()}.`, pct, open: false };
-    return { icon: "🏁", text: "Finish is open. Stop whenever you like.", pct: 100, open: true };
+    return { icon: "🏁", text: "Finish is open. Press Finish to go to the survey. You need it for your extra credit.", pct: 100, open: true };
   }
   // Finish card: a two-item checklist, so it is clear that both are needed.
   function finishCardInner() {
-    if (!finishLocked()) return `<div class="fc-h"><span>🏁</span><b>Finish is open</b></div><p class="fc-sub">Stop whenever you like.</p>`;
+    if (!finishLocked()) return `<div class="fc-h"><span>🏁</span><b>Finish is open</b></div><p class="fc-sub">Stop whenever you like. Press Finish to go to the survey. You need it for your extra credit.</p>`;
     if (S.unlockReadyAt) return `<div class="fc-h"><span>🔒</span><b>Almost there</b></div><p class="fc-sub">Answer two quick questions to unlock Finish.</p>`;
     const done = CORE - coreLeft(), lOk = coreDone();
     const mLeft = S.clockStart ? minsLeftToUnlock() : Math.round(T.unlock), mOk = !!S.clockStart && mLeft === 0;
@@ -581,7 +581,7 @@
   /* -------------------------------- header ----------------------------- */
   const tipStreak = () => `🔥 Streak: lessons and practice rounds finished in a row. Leaving one early resets it. ${CFG.streakBonusAt} or more in a row doubles your shells.`;
   const tipShells = () => `🐚 Shells: ${CFG.shellsPerCorrect} per correct answer, ${CFG.shellsPerLesson} per lesson, ${CFG.shellsPerPractice} per practice round. They fill your jar and unlock break scenes.`;
-  const tipFinish = () => finishLocked() ? `Finish unlocks when both are done: Lesson ${CORE} and ${Math.round(T.unlock)} minutes of practice.` : "End your session and go to the survey.";
+  const tipFinish = () => finishLocked() ? `Finish unlocks when both are done: Lesson ${CORE} and ${Math.round(T.unlock)} minutes of practice.` : "End your session and go to the survey (needed for your extra credit).";
   // Hover (or keyboard focus) tooltips for anything with data-tip.
   const $tip = document.createElement("div");
   $tip.className = "tip"; $tip.setAttribute("role", "tooltip"); $tip.id = "tip";
@@ -1493,7 +1493,11 @@
       Log.log("finish_unlocked", { lessons_completed: lessonsDone(), minutes: +elapsedMin().toFixed(1), visible_minutes: +visibleMin().toFixed(1) });
       sendSummary(); Log.flush();
       updateFinishBtn();
-      toast(`<span class="toast-ico">🏁</span><span>${esc(CFG.finishUnlocked)}</span>`, "info");
+      // Everyone meets the finish message once, right when Finish unlocks (context "unlock"):
+      // guilt versions see their guilt finish line, neutral versions the neutral one.
+      prompt("finish", "unlock",
+        () => toast(`<span class="toast-ico">🏁</span><span>${esc(CFG.finishUnlocked)}</span>`, "info"),
+        () => { S.choices.push("finish"); endSession("finish", "unlock"); });
     };
   }
 

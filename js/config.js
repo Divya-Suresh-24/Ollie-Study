@@ -129,7 +129,7 @@ window.STUDY_CONFIG = {
   // Same wording in every version (procedural, not part of the manipulation).
   // {core} = number of core lessons, {unlock} = minutes, {todo} = what is left
   finishLocked: "You can finish after Lesson {core} and {unlock} minutes of practice. Still to go: {todo}.",
-  finishUnlocked: "You can finish whenever you like now.",
+  finishUnlocked: "Finish is open. Press Finish to go to the survey. You need it for your extra credit.",
 
   /* ---- Messages ------------------------------------------------------------
      Sequenced: guilt grows with the relationship. stage 0 = before Lesson 1

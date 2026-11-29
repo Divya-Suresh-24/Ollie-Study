@@ -297,6 +297,11 @@ async def run(g):
         await pg.check(".motive-card input[name=sl2][value='2']", force=True)
         await pg.click("#m-go"); await pg.wait_for_timeout(300)
         check("Finish unlocks after the motive check", "locked" not in (await pg.get_attribute("#btn-finish", "class")))
+        ut = await pg.inner_text("#p-title") if await pg.query_selector("#p-title") else ""
+        auto = [json.loads(e["data"]) for e in await events(pg) if e["event"] == "prompt_shown"]
+        check("finish message appears by itself at unlock, in this version's wording", matches(ut, M["finish"], sp["mascot"], "title") and auto and auto[-1]["context"] == "unlock" and (auto[-1]["kind"] == "guilt") == (sp["framing"] == "guilt"), ut)
+        await pg.click("#stay"); await pg.wait_for_timeout(300)
+        check("after Keep going, the toast says Finish leads to the survey", "survey" in (await pg.inner_text("#toast-root")).lower())
         sm = await pg.evaluate("window.__pelan.summary()")
         check("summary has SL1/SL2, IN1/IN2 and core_done", sm["sl1_want"] == 5 and sm["sl2_should"] == 2 and sm["in1"] == 6 and sm["core_done"] == 1)
         # One practice round after unlock counts as continued use

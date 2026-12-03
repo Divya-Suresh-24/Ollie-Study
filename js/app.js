@@ -81,7 +81,8 @@
     let s = ""; for (let i = 0; i < 6; i++) s += A[rnd(A.length)];
     return s.slice(0, 3) + "-" + s.slice(3);
   }
-  function screen(name) { Log.setScreen(name); window.scrollTo(0, 0); }
+  let onTimeUp = false;   // true while the "That's time" screen is showing
+  function screen(name) { onTimeUp = name === "time_up"; Log.setScreen(name); window.scrollTo(0, 0); }
   function ctx() { Log.setContext({ sid: S.sid, code: S.code, group: S.group, condition: S.condition, mode: S.assignMode, debug: DEBUG }); }
 
   function newState() {
@@ -206,6 +207,9 @@
     if (S.unlockReadyAt && !S.unlockedAt && !S.timeUp && !R && !document.hidden && !$modal.querySelector(".overlay") && !document.querySelector(".tour-layer")) motiveCheck();
     if (!S.warned && m >= T.warn) { S.warned = true; save(); timeWarning(); }
     if (!S.timeUp && m >= T.end) { S.timeUp = true; save(); timeUpScreen(); }
+    // Safety net: once time is up, the only way forward is the survey. If anything
+    // (a reload, a late screen change) shows another screen, go back to "That's time".
+    else if (S.timeUp && !onTimeUp) timeUpScreen();
   }, 1000);
   function timerText() {
     if (!S.clockStart) return { icon: "⏳", text: `Finish unlocks after Lesson ${CORE} and ${Math.round(T.unlock)} minutes of practice. The timer starts with Lesson 1.`, pct: 0, open: false };
@@ -377,8 +381,11 @@
       S = saved; ctx(); applyTheme();
       if (!S.ended) markHidden(document.hidden);   // closes a hidden stretch left open when the tab was closed
       if (S.ended) return S.surveyDone ? screenThanks() : screenEnd();
-      Log.log("session_resumed", { lessons_completed: lessonsDone() });
+      Log.log("session_resumed", { lessons_completed: lessonsDone(), time_up: !!S.timeUp });
       debugBar();
+      // Time ran out before the survey (e.g. the page was reloaded on the "That's time"
+      // screen): send them straight back to it instead of a home screen with Finish locked.
+      if (S.timeUp) return timeUpScreen();
       return screenHome("resume");
     }
     S = newState(); ctx();

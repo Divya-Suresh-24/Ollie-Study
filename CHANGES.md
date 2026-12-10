@@ -1,8 +1,8 @@
 # Study closed (Dec 10)
 
 - `studyClosed: true` in `js/config.js`: every visitor, new or returning, sees "Oops, time's up!" with a note that data collection has ended and extra credit is no longer available.
-- "Look around the app" opens the preview (version picker, `#preview`), where nothing is saved or sent and there is no survey.
-- Nothing is sent to the Google Sheet while the study is closed (even before preview), and debug mode is off.
+- Everything else is locked: no "look around" button, and the preview links (`#preview`, `#v1`–`#v4`) are off (`allowPreview: false`).
+- Nothing is sent to the Google Sheet while the study is closed, and debug mode is off.
 - To reopen, set `studyClosed: false`. The version checklist (`tests/check_versions.py`) needs the study open and `allowDebug: true`; `tests/check_closed.py` checks the closed screen.
 
 ---

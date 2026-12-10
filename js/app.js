@@ -371,6 +371,7 @@
   /* ------------------------------- boot -------------------------------- */
   function boot() {
     if (PREVIEW) return startPreview(hashPV());
+    if (CFG.studyClosed) return screenClosed();
     if (DEBUG && qs.get("reset") === "1") {
       localStorage.removeItem(STORE);
       const q = new URLSearchParams(location.search); q.delete("reset");
@@ -1579,6 +1580,19 @@
   function resetView() {
     R = null; $modal.innerHTML = ""; $toast.innerHTML = ""; clearFeedbackBar();
     document.querySelectorAll(".tour-layer, .ollie-pop, .confetti, .preview-bar").forEach(e => e.remove());
+  }
+  // Study over: no sign-up, no logging, no survey. Looking around opens preview mode.
+  function screenClosed() {
+    S = null; document.body.dataset.mascot = "1";
+    screen("closed");
+    $app.innerHTML = `
+      <div class="page narrow"><div class="card center closed-card">
+        <div class="celebrate">${Art.ollie("wave", "play")}</div>
+        <h1 class="h1">${esc(CFG.closedTitle)}</h1>
+        <div class="lead closed-body">${CFG.closedHtml}</div>
+        <button class="btn btn-primary" id="look">Look around the app</button>
+      </div></div>`;
+    $app.querySelector("#look").onclick = () => { location.hash = "#preview"; location.reload(); };
   }
   function startPreview(which) {
     resetView();

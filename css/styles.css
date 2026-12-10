@@ -809,3 +809,8 @@ button.coll.have:hover { background: #fff; }
 .opt.ruled-out, .tile.ruled-out { opacity: .38; text-decoration: line-through; filter: grayscale(1); cursor: not-allowed; }
 .tile.ruled-out::after { content: ""; position: absolute; left: 12%; right: 12%; top: 50%; height: 3px; background: #9AAAB0; transform: rotate(-20deg); border-radius: 2px; }
 .foot .fb-inner .foot-note { margin-left: auto; }
+
+/* study closed */
+.closed-card .celebrate { width: 170px; margin: 0 auto 4px; }
+.closed-body p { margin: 0 0 10px; }
+.closed-card #look { margin-top: 8px; }

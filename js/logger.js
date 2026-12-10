@@ -8,7 +8,7 @@ window.StudyLog = (function () {
   const CFG = window.STUDY_CONFIG;
   // Preview links (#preview, #v1–#v4) never send data.
   const PREVIEW = !!window.PELAN_PREVIEW_DEFAULT || /^#(preview|v[1-4])$/i.test(location.hash);
-  const url = PREVIEW ? "" : (CFG.appsScriptUrl || "").trim();
+  const url = PREVIEW || CFG.studyClosed ? "" : (CFG.appsScriptUrl || "").trim();   // nothing is sent once the study is closed
   const t0 = performance.now();
   let ctx = {};
   let queue = [], backup = [], lastSummary = null, flushing = false;

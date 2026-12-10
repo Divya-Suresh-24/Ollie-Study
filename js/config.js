@@ -28,17 +28,15 @@ window.STUDY_CONFIG = {
   // Preview links for the team: …/#preview shows a version picker,
   // …/#v1 to …/#v4 open one version directly. Nothing is saved or sent.
   // Safe to leave on at launch; set false to switch them off.
-  allowPreview: true,
+  allowPreview: false,
 
-  // Data collection is over: everyone (new or returning) sees the "time's up"
-  // screen. They can still look around the app in preview mode, where nothing
-  // is recorded and there is no survey or extra credit. Set false to reopen.
+  // Data collection is over: everyone (new or returning) sees only the
+  // "time's up" screen. Set false (and allowPreview true) to reopen.
   studyClosed: true,
   closedTitle: "Oops, time's up!",
   closedHtml: `
     <p>Data collection for this study has ended. Thank you to everyone who took part!</p>
-    <p><b>Extra credit is no longer available through this study.</b></p>
-    <p>You're still welcome to look around the app. Nothing you do is saved or sent anywhere.</p>`,
+    <p><b>Extra credit is no longer available through this study.</b></p>`,
 
   /* ---- Eligibility and consent (IRB Step 1) ----------------------------- */
   eligibility: [

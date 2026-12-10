@@ -1581,7 +1581,7 @@
     R = null; $modal.innerHTML = ""; $toast.innerHTML = ""; clearFeedbackBar();
     document.querySelectorAll(".tour-layer, .ollie-pop, .confetti, .preview-bar").forEach(e => e.remove());
   }
-  // Study over: no sign-up, no logging, no survey. Looking around opens preview mode.
+  // Study over: no sign-up, no logging, no survey, nothing else to open.
   function screenClosed() {
     S = null; document.body.dataset.mascot = "1";
     screen("closed");
@@ -1590,9 +1590,7 @@
         <div class="celebrate">${Art.ollie("wave", "play")}</div>
         <h1 class="h1">${esc(CFG.closedTitle)}</h1>
         <div class="lead closed-body">${CFG.closedHtml}</div>
-        <button class="btn btn-primary" id="look">Look around the app</button>
       </div></div>`;
-    $app.querySelector("#look").onclick = () => { location.hash = "#preview"; location.reload(); };
   }
   function startPreview(which) {
     resetView();
